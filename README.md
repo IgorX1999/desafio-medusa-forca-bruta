@@ -67,9 +67,8 @@ Retornando serviços ativos na máquina como: FTP, HTTP, SSH, SMB assim como as 
 ### 4.1 Criação de wordlist no terminal do Kali Linux
 
 
-### 4.1 Criação das wordlists
+###4.1.1 Criando uma lista de usuários e senhas no Kali Linux.   
 
-Criando uma lista de usuários e senhas no Kali Linux.   
 
 ![Criação de usuários Wordlist](images/07-wordlist-usuarios.png)
 
