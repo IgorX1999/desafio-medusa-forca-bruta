@@ -22,11 +22,15 @@ O ataque é realizado em um laboratório com ambiente isolado do Kali Linux ao a
 
 ### 3.2 Configuração de rede
 
-As máquinas precisam ser isoladas em uma rede específica. Então, colocamos o Metasploitable2 nas configurações da VirtualBox em Redes Placas de rede exclusiva de hospedeiro (host-only)
+### 3.2.1 As máquinas precisam ser isoladas em uma rede específica. Então, colocamos o Metasploitable2 nas configurações da VirtualBox em Redes Placas de rede exclusiva de hospedeiro (host-only)
 
 ![configuracao de rede - Metasploitable 2](images/02-config-rede-metasploitable.png)
 
 
- e realizamos o mesmo no Kali Linux. 
+### 3.2.2 Realizamos o mesmo processo no Kali Linux. 
 
  ![configuracao de rede - Kali Linux ](images/01-config-rede-kali.png)
+
+ 
+
+
