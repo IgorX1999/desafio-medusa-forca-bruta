@@ -20,7 +20,7 @@ O ataque é realizado em um laboratório com ambiente isolado do Kali Linux ao a
 
 ### 3.2 Configuração de rede
 
-### 3.2.1 As máquinas precisam ser isoladas em uma rede específica. Então, colocamos o Metasploitable2 nas configurações da VirtualBox em Redes Placas de rede exclusiva de hospedeiro (host-only)
+### 3.2.1 As máquinas precisam estar isoladas em uma rede específica. Então, colocamos o Metasploitable 2 nas configurações da VirtualBox em: Redes Placas de rede exclusiva de hospedeiro (host-only).
 
 ![configuracao de rede - Metasploitable 2](images/02-config-rede-metasploitable.png)
 
@@ -32,7 +32,7 @@ O ataque é realizado em um laboratório com ambiente isolado do Kali Linux ao a
 
 ### 3.3 Identificação dos IPs
 
-Verificamos o endereço IP de ambas as máquinas no terminal com o comando: `ifconfig`
+Em seguida precisamos saber o endereço IP de ambas máquinas e a verificação pode ser feita através do terminal: `ifconfig`
 
 ![Kali Linux](images/03-ifconfig-kali.png)
 Kali Linux: `192.168.56.103`
@@ -40,13 +40,12 @@ Kali Linux: `192.168.56.103`
 Repetimos o mesmo processo no Metasploitable 2
 
 ![Metas](images/04-ifconfig-metasploitable.png)
-
 Metasploitable 2: `192.168.56.102`
 
 
 ### 3.4 Teste de conectividade 
 
-Agora verificamos a comunicação entre as máquinas com o comando no terminal: `ping -c 3 192.168.56.102`
+Agora precisamos garantir que a comunicação entre as máquinas estão ocorrendo. Digitamos o comando no terminal: `ping -c 3 192.168.56.102`
 
 
 ![Teste de ping entre as VMs](images/05-oteste-ping.png)
@@ -54,8 +53,7 @@ Agora verificamos a comunicação entre as máquinas com o comando no terminal: 
 O envio e o recebimento  dos 3 pacotes refletem que a conexão está funcionando.
 
 ### 3.5 Verificação de serviços 
-
-Realizamos uma varredura no terminal do Kali Linux com o comando: `nmap -sV -p 21,22,80,139,445 192.168.56.102`
+A seguir realizamos uma varredura com nmap para descoberta de serviços e portas do alvo. No terminal do Kali Linux com o comando: `nmap -sV -p 21,22,80,139,445 192.168.56.102`
 
 ![Varredura Nmap](images/06-nmap-varredura.png)  
 
