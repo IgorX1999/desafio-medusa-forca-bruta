@@ -66,9 +66,7 @@ Retornando serviços ativos na máquina como: FTP, HTTP, SSH, SMB assim como as 
 
 ### 4.1 Criação de wordlist no terminal do Kali Linux
 
-
-###4.1.1 Criando uma lista de usuários e senhas no Kali Linux.   
-
+Criando uma lista de usuários e senhas no Kali Linux.   
 
 ![Criação de usuários Wordlist](images/07-wordlist-usuarios.png)
 
@@ -76,7 +74,10 @@ No terminal digitamos: `echo -e 'admin\nroot\nuser\nmsfadmin\nservice\npostgres\
 
 ![Criação das Senhas](images/07-1-wordlist-senhas.png)
 
+
 Em seguida criamos as senhas: `echo -e '123456\nadmin\nroot\npassword\nmsfadmin\npostgress\nservice' > password.txt`
+
+
 ###4.2 
 
 
