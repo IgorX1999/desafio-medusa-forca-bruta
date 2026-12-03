@@ -31,6 +31,18 @@ O ataque é realizado em um laboratório com ambiente isolado do Kali Linux ao a
 
  ![configuracao de rede - Kali Linux ](images/01-config-rede-kali.png)
 
+
+### 3.3 Identificação dos IPS
+
+Verificamos o endereço IP de ambas as máquinas no terminal com o comando: ifconfig
+
+![Kali Linux](images/03-ifconfig-kali.png)
+Kali Linux: `192.168.56.103`
+
+Repetimos o mesmo processo no Metasploitable 2
+
+![Metas](images/04-ifconfig-metasploitable.png)
+Metasploitable2  `192.168.56.102`
  
 
 
