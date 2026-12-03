@@ -66,7 +66,10 @@ Retornando serviços ativos na máquina como: FTP, HTTP, SSH, SMB assim como as 
 
 ### 4. Cenário 1: Força Bruta em FTP
 
-### 4.1 Criação das wordlists no terminal do Kali Linux
+### 4.1 Criação de wordlist no terminal do Kali Linux
+
+
+![Criação de Wordlist](images/-wordlist.png)
 
 
 
