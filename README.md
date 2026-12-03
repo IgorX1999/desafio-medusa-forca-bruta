@@ -43,26 +43,26 @@ Repetimos o mesmo processo no Metasploitable 2
 
 ![Metas](images/04-ifconfig-metasploitable.png)
 
-Metasploitable 2:  `192.168.56.102`
+Metasploitable 2: `192.168.56.102`
 
 
 ### 3.4 Teste de conectividade 
 
 Agora verificamos a comunicação entre as máquinas com o comando no terminal: `ping -c 3 192.168.56.102`
 
-O envio dos 3 pacotes e o recebimento refletem que a conexão está funcionando.
 
 ![Teste de ping entre as VMs](images/05-oteste-ping.png)
 
+O envio e o recebimento  dos 3 pacotes refletem que a conexão está funcionando.
 
 ### 3.5 Verificação de serviços 
 
 Realizamos uma varredura no terminal do Kali Linux com o comando: `nmap -sV -p 21,22,80,139,445 192.168.56.102`
 
-Retornando serviços ativos na máquina como: FTP, HTTP, SSH, SMB assim como as portas: 21, 22, 80, 139, 445
-
 ![Varredura Nmap](images/06-nmap-varredura.png)  
 
+
+Retornando serviços ativos na máquina como: FTP, HTTP, SSH, SMB assim como as portas: 21, 22, 80, 139, 445
 
 ### 4. Cenário 1: Força Bruta em FTP
 
@@ -73,16 +73,13 @@ Retornando serviços ativos na máquina como: FTP, HTTP, SSH, SMB assim como as 
 
 Criando uma lista de usuários e senhas no Kali Linux.   
 
-No terminal digitamos: `echo -e 'admin\nroot\nuser\nmsfadmin\nservice\npostgres\ntest' > users.txt`
-
 ![Criação de usuários Wordlist](images/07-wordlist-usuarios.png)
 
-
-Em seguida criamos as senhas: `echo -e '123456\nadmin\nroot\npassword\nmsfadmin\npostgress\nservice' > password.txt`
+No terminal digitamos: `echo -e 'admin\nroot\nuser\nmsfadmin\nservice\npostgres\ntest' > users.txt`
 
 ![Criação das Senhas](images/07-1-wordlist-senhas.png)
 
-
+Em seguida criamos as senhas: `echo -e '123456\nadmin\nroot\npassword\nmsfadmin\npostgress\nservice' > password.txt`
 ###4.2 
 
 
