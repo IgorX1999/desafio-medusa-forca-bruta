@@ -1,5 +1,3 @@
-# desafio-medusa-forca-bruta
-
 # Desafio: Ataques de Força Bruta com Medusa
 
 ## 1. Objetivo
