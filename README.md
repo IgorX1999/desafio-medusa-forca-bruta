@@ -52,7 +52,7 @@ Agora verificamos a comunicação entre as máquinas com o comando no terminal: 
 
 O envio dos 3 pacotes e o recebimento refletem que a conexão está funcionando.
 
-![Teste de ping entre as VMs](images/05-teste-ping.png)
+![Teste de ping entre as VMs](images/05-oteste-ping.png)
 
 
 ### 3.5 Verificação de serviços 
