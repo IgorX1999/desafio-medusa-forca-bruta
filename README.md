@@ -83,7 +83,7 @@ Em seguida criamos as senhas: `echo -e '123456\nadmin\nroot\npassword\nmsfadmin\
 
 ![Criação das Senhas](images/07-1-wordlist-senhas.png)
 
-### 4.2  Execução do Medusa
+### 4.2 Execução do Medusa
 
 Nesta etapa, utilizamos a ferramenta Medusa com uma tentativa de combinação de autenticação de usuários e senhas previamente armazenados através da wordlist que criamos
 
@@ -97,5 +97,15 @@ Significado dos parâmetros:
 `-M`: Define o protocolo/módulo que será utilizado. Neste caso, FTP;
 `-t`: número total de tentativas de login testadas simultaneamente.   
 
-
 Após a execução, o Medusa utiliza as listas de usuários e senhas fornecidas para realizar tentativas de autenticação no serviço FTP do host de destino, verificando se alguma combinação permite uma autenticação bem-sucedida.
+
+![Execução do Medusa](images/08-medusa-ftp.png)
+
+
+### 4.3 Validação das combinações do Medusa
+
+Após o processo de combinação de logins e senhas a partir de uma Wordlist o Medusa como evidenciado na imagem anterior localizou uma credencial disponível e a seguir utilizaremos essa credencial para tentarmos fazer login via protocolo FTP a partir do seguinte comando no terminal: `ftp 192.168.56.102`
+
+![Autenticando uma credencial válida](images/09-login-ftp-manual.png)
+
+
