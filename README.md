@@ -20,19 +20,23 @@ O ataque é realizado em um laboratório com ambiente isolado do Kali Linux ao a
 
 ### 3.2 Configuração de rede
 
-### 3.2.1 As máquinas precisam estar isoladas em uma rede específica. Então, colocamos o Metasploitable 2 nas configurações da VirtualBox em: Redes Placas de rede exclusiva de hospedeiro (host-only).
+As máquinas precisam estar isoladas em uma rede específica. Então, colocamos nas configurações da VirtualBox em: Redes Placas de rede exclusiva de hospedeiro (host-only).
+
+### 3.2.1 Metasploitable 2
 
 ![configuracao de rede - Metasploitable 2](images/02-config-rede-metasploitable.png)
 
 
-### 3.2.2 Realizamos o mesmo processo no Kali Linux. 
+### 3.2.2 Realizamos o mesmo comando no Kali Linux  
 
  ![configuracao de rede - Kali Linux ](images/01-config-rede-kali.png)
 
 
 ### 3.3 Identificação dos IPs
 
-Em seguida precisamos saber o endereço IP de ambas máquinas e a verificação pode ser feita através do terminal: `ifconfig`
+A identificação é importante para sabermos se ambas estão na mesma faixa de IP o que posteriormente será util para a comunicação entre elas.
+
+Em seguida podemos saber o endereço IP de ambas máquinas e a verificação pode ser feita em cada uma delas no terminal com o comando: `ifconfig`
 
 ![Kali Linux](images/03-ifconfig-kali.png)
 Kali Linux: `192.168.56.103`
@@ -60,7 +64,7 @@ A seguir realizamos uma varredura com nmap para descoberta de serviços e portas
 
 Retornando serviços ativos na máquina como: FTP, HTTP, SSH, SMB assim como as portas: 21, 22, 80, 139, 445
 
-### 4. Cenário 1: Força Bruta em FTP
+## 4. Cenário 1: Força Bruta em FTP
 
 ### 4.1 Criação de wordlist no terminal do Kali Linux
 
