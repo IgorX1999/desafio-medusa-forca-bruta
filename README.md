@@ -44,6 +44,7 @@ Kali Linux: `192.168.56.103`
 Repetimos o mesmo processo no Metasploitable 2
 
 ![Metas](images/04-ifconfig-metasploitable.png)
+
 Metasploitable 2: `192.168.56.102`
 
 
