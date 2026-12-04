@@ -1,12 +1,13 @@
-# Desafio: Ataques de Força Bruta com Medusa
+# Desafio: Tentativas de autenticação baseadas em wordlists com Medusa
 
 ## 1. Objetivo
 
-O seguinte projeto tem a finalidade de demonstrar e simular um ataque de força bruta em serviços FTP, DVWA e SMB. A prática estabelece a utilização de ferramentas como Kali Linux e Medusa e o alvo Metasploitable2. O objetivo é a realização de tentativas de login com a finalidade de obter acesso ao alvo explorando sua vulnerabilidade.
+O seguinte projeto tem a finalidade de demonstrar e simular tentativas de autenticação nos serviços FTP e SMB, além da aplicação web DVWA.  A prática consiste na utilização da ferramenta Medusa, executada no Kali Linux, tendo como alvo a máquina Metasploitable 2. O objetivo é realizar tentativas de autenticação utilizando combinações de usuários e senhas previamente definidas.
 
 ## 2. Aviso ético e legal
 
-O ataque é realizado em um laboratório com ambiente isolado do Kali Linux ao alvo Metasploitable2, onde estão inseridos na mesma rede, de modo que nenhum outro sistema externo possa ser alvo dos testes, uma vez que isso configura crime e extrapola os limites éticos.
+Os testes são realizados em um laboratório isolado, composto pelas máquinas virtuais Kali Linux e Metasploitable 2, conectados por meio de uma rede Host-Only no VirtualBox.
+O ambiente configurado serve para restringir a um ambiente de testes evitando que sistemas externos possam ser afetados. As tentativas de autenticação são exclusivamente realizadas em um sistema autorizado para fins educacionais.
 
 ## 3. Configuração do ambiente
 
@@ -20,7 +21,7 @@ O ataque é realizado em um laboratório com ambiente isolado do Kali Linux ao a
 
 ### 3.2 Configuração de rede
 
-As máquinas precisam estar isoladas em uma rede específica. Então, colocamos nas configurações da VirtualBox em: Redes Placas de rede exclusiva de hospedeiro (host-only).
+Para isolar o ambiente de testes, configuramos as interfaces de rede das duas máquinas virtuais no VirtualBox utilizando o modo Host-Only (Placa de rede exclusiva hospedeiro).
 
 ### 3.2.1 Metasploitable 2
 
@@ -35,8 +36,7 @@ Realizamos o mesmo processo
 
 ### 3.3 Identificação dos IPs
 
-A identificação é importante para sabermos se estão na mesma faixa de IP o que posteriormente será importante para a comunicação entre elas.
-Para que saibamos se o endereço IP de ambas máquinas estão na mesma rede verificamos no terminal com o comando: `ifconfig`
+A identificação é importante para sabermos se estamos na mesma faixa de IP nas respectivas máquinas e com isso avaliamos a sub-rede e o endereço IP. Para a identificação utilizamos no terminal de cada uma das máquinas o seguinte comando:  `ifconfig`
 
 ![Kali Linux](images/03-ifconfig-kali.png)
 Kali Linux: `192.168.56.103`
@@ -55,22 +55,26 @@ Agora precisamos garantir que a comunicação entre as máquinas está ocorrendo
 
 ![Teste de ping entre as VMs](images/05-oteste-ping.png)
 
-O envio e o recebimento  dos 3 pacotes refletem que a conexão está funcionando.
+A transmissão e o recebimento dos pacotes demonstram que existe comunicação entre as máquinas por meio do protocolo ICMP.
 
 ### 3.5 Verificação de serviços 
-A seguir realizamos uma varredura com nmap para descoberta de serviços e portas do alvo. No terminal do Kali Linux com o comando: `nmap -sV -p 21,22,80,139,445 192.168.56.102`
+A seguir realizamos uma varredura com Nmap para descoberta de serviços e portas do alvo. No terminal do Kali Linux com o comando: `nmap -sV -p 21,22,80,139,445 192.168.56.102`
 
 ![Varredura Nmap](images/06-nmap-varredura.png)  
 
 
 Retornando serviços ativos na máquina como: FTP, HTTP, SSH, SMB assim como as portas: 21, 22, 80, 139, 445
+Flags:
 
-## 4. Cenário 1: Força Bruta em FTP
+`-sV`: Identifica os serviços e versões  
+`-p`: Especifica portas que serão verificadas
+
+## 4. Força Bruta/ tentativa de credenciais em FTP
 
 ### 4.1 Criação de wordlist no terminal do Kali Linux                                                                                                                                                                                           
 
 A criação de uma wordlist será importante para realizar os testes com o medusa que deve realizar a combinação de login e senha para descoberta de credenciais.
-                                                                                                                                        No terminal do Kali Linux digitamos: `echo -e 'admin\nroot\nuser\nmsfadmin\nservice\npostgres\ntest' > users.txt`
+No terminal do Kali Linux digitamos: `echo -e 'admin\nroot\nuser\nmsfadmin\nservice\npostgres\ntest' > users.txt`
 
 ![Criação de usuários Wordlist](images/07-wordlist-usuarios.png)
 
@@ -79,5 +83,19 @@ Em seguida criamos as senhas: `echo -e '123456\nadmin\nroot\npassword\nmsfadmin\
 
 ![Criação das Senhas](images/07-1-wordlist-senhas.png)
 
-#### 4.2  
+### 4.2  Execução do Medusa
 
+Nesta etapa, utilizamos a ferramenta Medusa com uma tentativa de combinação de autenticação de usuários e senhas previamente armazenados através da wordlist que criamos
+
+Para isso, executamos o seguinte comando: `medusa -h 192.168.56.102 -U users.txt -P password.txt -M ftp -t 6`
+
+Significado dos parâmetros:
+
+`-h`: trata-se do host;
+`-U`: indica o arquivo que contém usuários;
+`-P`: indica o arquivo que contém senhas;
+`-M`: Define o protocolo/módulo que será utilizado. Neste caso, FTP;
+`-t`: número total de tentativas de login testadas simultaneamente.   
+
+
+Após a execução, o Medusa utiliza as listas de usuários e senhas fornecidas para realizar tentativas de autenticação no serviço FTP do host de destino, verificando se alguma combinação permite uma autenticação bem-sucedida.
