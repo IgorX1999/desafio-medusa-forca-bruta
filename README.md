@@ -27,16 +27,16 @@ As máquinas precisam estar isoladas em uma rede específica. Então, colocamos 
 ![configuracao de rede - Metasploitable 2](images/02-config-rede-metasploitable.png)
 
 
-### 3.2.2 Realizamos o mesmo comando no Kali Linux  
+### 3.2.2 Kali Linux
+Realizamos o mesmo processo
 
  ![configuracao de rede - Kali Linux ](images/01-config-rede-kali.png)
 
 
 ### 3.3 Identificação dos IPs
 
-A identificação é importante para sabermos se ambas estão na mesma faixa de IP o que posteriormente será util para a comunicação entre elas.
-
-Em seguida podemos saber o endereço IP de ambas máquinas e a verificação pode ser feita em cada uma delas no terminal com o comando: `ifconfig`
+A identificação é importante para sabermos se estão na mesma faixa de IP o que posteriormente será importante para a comunicação entre elas.
+Para que saibamos se o endereço IP de ambas máquinas estão na mesma rede verificamos no terminal com o comando: `ifconfig`
 
 ![Kali Linux](images/03-ifconfig-kali.png)
 Kali Linux: `192.168.56.103`
@@ -49,7 +49,7 @@ Metasploitable 2: `192.168.56.102`
 
 ### 3.4 Teste de conectividade 
 
-Agora precisamos garantir que a comunicação entre as máquinas estão ocorrendo. Digitamos o comando no terminal: `ping -c 3 192.168.56.102`
+Agora precisamos garantir que a comunicação entre as máquinas está ocorrendo. Digitamos o comando no terminal: `ping -c 3 192.168.56.102`
 
 
 ![Teste de ping entre as VMs](images/05-oteste-ping.png)
@@ -66,21 +66,17 @@ Retornando serviços ativos na máquina como: FTP, HTTP, SSH, SMB assim como as 
 
 ## 4. Cenário 1: Força Bruta em FTP
 
-### 4.1 Criação de wordlist no terminal do Kali Linux
+### 4.1 Criação de wordlist no terminal do Kali Linux                                                                                                                                                                                           
 
-Criando uma lista de usuários e senhas no Kali Linux.   
+A criação de uma wordlist será importante para realizar os testes com o medusa que deve realizar a combinação de login e senha para descoberta de credenciais.
+                                                                                                                                        No terminal do Kali Linux digitamos: `echo -e 'admin\nroot\nuser\nmsfadmin\nservice\npostgres\ntest' > users.txt`
 
 ![Criação de usuários Wordlist](images/07-wordlist-usuarios.png)
-
-No terminal digitamos: `echo -e 'admin\nroot\nuser\nmsfadmin\nservice\npostgres\ntest' > users.txt`
-
-![Criação das Senhas](images/07-1-wordlist-senhas.png)
 
 
 Em seguida criamos as senhas: `echo -e '123456\nadmin\nroot\npassword\nmsfadmin\npostgress\nservice' > password.txt`
 
+![Criação das Senhas](images/07-1-wordlist-senhas.png)
 
-###4.2 
-
-
+#### 4.2  
 
