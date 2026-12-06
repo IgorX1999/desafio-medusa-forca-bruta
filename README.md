@@ -104,7 +104,7 @@ Após a execução, o Medusa utiliza as listas de usuários e senhas fornecidas 
 
 ### 4.3 Validação das combinações do Medusa
 
-Após o processo de combinação de logins e senhas a partir de uma Wordlist, o Medusa, como evidenciado na imagem anterior, localizou uma credencial válida. Então, utilizando essa credencial, realizamos a autenticação: usuário `msfadmin`; senha: `msfadmin`
+Após o processo de combinação de logins e senhas a partir de uma Wordlist, o Medusa, como evidenciado na imagem anterior, localizou uma credencial válida. Então, utilizando essa credencial, realizamos a autenticação: usuário `msfadmin`; senha: `msfadmin`.
 
 
 Comando no terminal Kali Linux: `ftp 192.168.56.102`
@@ -112,8 +112,10 @@ Comando no terminal Kali Linux: `ftp 192.168.56.102`
 
 ![Autenticando uma credencial válida](images/09-login-ftp-manual.png)
 
-A realização do procedimento com o Medusa demonstrou a possibilidade permitir a descoberta de credenciais válidas. Após a identificação, conseguimos realizar a autenticação por meio doserviço FTP, acessar o diretório remoto do usuário e visualizar o conteúdo. 
+A realização do procedimento com o Medusa demonstrou a possibilidade de permitir a descoberta de credenciais válidas. Após a identificação, conseguimos realizar a autenticação por meio do serviço FTP, acessar o diretório remoto do usuário e visualizar o conteúdo. 
 
-Desse forma, fica evidente  que o uso credenciais sem adoção de medidas de segurança torna-se vulnerável ao acesso indevido e pode permitir acessos não autorizados a serviços e recursos de um sistema, uma vez que uma senha simples podem ser facilmente descobertas por meio de tentativas automatizadas de autenticação. 
+Dessa forma, fica evidente que o uso de credenciais sem adoção de medidas de segurança se torna vulnerável ao acesso indevido, bem como as permissões de serviços e recursos de um sistema, uma vez que uma senha simples pode facilmente ser descoberta por meio de tentativas automatizadas de autenticação.
 
 
+
+Dessa forma, fica evidente  que o uso de credenciais sem adoção de medidas de segurança torna vulnerável ao acesso indevido e pode permitir acessos não autorizados a serviços e recursos de um sistema, uma vez que uma senha simples podem ser facilmente descobertas por meio de tentativas automatizadas de autenticação. 
