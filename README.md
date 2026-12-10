@@ -126,9 +126,15 @@ A partir de agora realizaremos tentativas de autenticação a credenciais de for
 
 ### 5.2 Entendendo o formulário de login (inspeção manual)
 
+Para essa etapa é preciso primeiro pressionar F12 para que seja exibido o DevTools em seguida devemos digitar as credenciais de tentativa no DVWA  e clicar em login. O DevTools captura essa requisição que pode ser vista em Request. Então, buscamos pela opção network e clicamos, localizamos a linha que tem  POST na coluna Method e clicamos em login.php que aparece na coluna File onde será exibida uma mini aba que novamente devemos clicar REQUEST  onde deve informar a tentativa de acesso no DVWA.                                                                                                                                                                                                                                                                                                ![Tentativa de Acesso DVWA](images/11-teste-manual-login-1.png)
+
+Por que essas informações são úteis? Porque nós vamos utilizar no momento que escrevemos o comando no medusa para tentativas. Sendo importante compreender o padrão aceito para acesso a credenciais do formulário web.
+
 
 
 ### 5.3 Configuração do nível de segurança
+
+
 ### 5.4 Criação das wordlists
 ### 5.5 Execução do Medusa
 ### 5.6 Validação manual do acesso
