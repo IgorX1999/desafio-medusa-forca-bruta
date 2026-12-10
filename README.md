@@ -120,9 +120,14 @@ Dessa forma, fica evidente que o uso de credenciais sem adoção de medidas de s
 
 ### 5.1 Acesso ao DVWA 
 
+A partir de agora realizaremos tentativas de autenticação a credenciais de formulário web (DVWA). Primeiramente, abrimos o navegador no Kali Linux. E inserimos o `IP` do Metasploitable 2, antecedido por http:// e seguido por /dvwa/login.php da seguinte forma: http://192.168.56.102/dvwa/login.php               
+![Acesso ao DVWA](images/10-acesso-dvwa-login.png)
 
 
 ### 5.2 Entendendo o formulário de login (inspeção manual)
+
+
+
 ### 5.3 Configuração do nível de segurança
 ### 5.4 Criação das wordlists
 ### 5.5 Execução do Medusa
