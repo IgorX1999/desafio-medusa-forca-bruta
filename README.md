@@ -136,7 +136,7 @@ Por que essas informações são úteis? Porque nós vamos utilizar no momento q
 
 O DVWA possui níveis de segurança como: low, medium, high, impossible. Cada nível impõe uma camada adicional de dificuldade ou proteção. Para a finalidade didática de força bruta, é preciso estar logado no DVWA, clicar na opção DVWA Security e selecionar a opção low e clicar em Submit. Em seguida é possível no DevTools verificar em  Cookies o nível de segurança.            
 
-![Nível da Vulnerability: Brute Force](images/12-cookies-security-low.pngsss)
+![Nível da Vulnerability: Brute Force](images/12-cookies-security-low.png)
 
 
 ### 5.4 Criação das wordlists
