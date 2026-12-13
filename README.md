@@ -126,7 +126,7 @@ A partir de agora realizaremos tentativas de autenticação a credenciais de for
 
 ### 5.2 Entendendo o formulário de login (inspeção manual)
 
-Para essa etapa é preciso primeiro pressionar F12 para que seja exibido o DevTools em seguida devemos digitar as credenciais de tentativa no DVWA  e clicar em login. O DevTools captura essa requisição que pode ser vista em Request. Então, buscamos pela opção network e clicamos, localizamos a linha que tem  POST na coluna Method e clicamos em login.php que aparece na coluna File onde será exibida uma mini aba que novamente devemos clicar REQUEST  onde deve informar a tentativa de acesso no DVWA.                                                                                                                                                                                                                                                                                                ![Tentativa de Acesso DVWA](images/11-teste-manual-login-1.png)
+Para essa etapa é preciso primeiro pressionar F12 para que seja exibido o DevTools em seguida devemos digitar as credenciais de tentativa no DVWA  e clicar em login. O DevTools captura essa requisição que pode ser vista em Request. Então, buscamos pela opção network e clicamos, localizamos a linha que tem  `POST` na coluna Method e clicamos em login.php que aparece na coluna File onde será exibida uma mini aba que novamente devemos clicar em `REQUEST`  onde deve informar a tentativa de acesso no DVWA.                                                                                                                                                                                                                                                                                                ![Tentativa de Acesso DVWA](images/11-teste-manual-login-1.png)
 
 Por que essas informações são úteis? Porque nós vamos utilizar no momento que escrevemos o comando no medusa para tentativas. Sendo importante compreender o padrão aceito para acesso a credenciais do formulário web.
 
@@ -134,8 +134,17 @@ Por que essas informações são úteis? Porque nós vamos utilizar no momento q
 
 ### 5.3 Configuração do nível de segurança
 
+O DVWA possui níveis de segurança como: low, medium, high, impossible. Cada nível impõe uma camada adicional de dificuldade ou proteção. Para a finalidade didática de força bruta, é preciso estar logado no DVWA, clicar na opção DVWA Security e selecionar a opção low e clicar em Submit. Em seguida é possível no DevTools verificar em  Cookies o nível de segurança.            
+
+![Nível da Vulnerability: Brute Force](images/12-cookies-security-low.pngsss)
+
 
 ### 5.4 Criação das wordlists
+
+
+
+
+
 ### 5.5 Execução do Medusa
 ### 5.6 Validação manual do acesso
 
