@@ -153,12 +153,15 @@ E para a criação de senha digitamos: `echo -e "123456\npassword\nqwerty\nmsfad
 ![Criação de senhas](images/14-criacao-wordlist-senhas.png)
 
 ### 5.5 Execução do Medusa
+
+![Comando executado no Medusa](images/15-comando-medusa-webform.png)
+
 ### 5.6 Validação manual do acesso
 
                                                                                            
 
 
-![Criação de senhas](images/14-criacao-wordlist-senhas.png)
+![](images/)
 
 
 
