@@ -141,11 +141,24 @@ O DVWA possui níveis de segurança como: low, medium, high, impossible. Cada n�
 
 ### 5.4 Criação das wordlists
 
+A partir de agora, no Kali Linux cria-se uma wordlist para posteriormente realizar a tentativa de combinação com o  Medusa para encontrar uma credencial válida. 
+
+Então é preciso digitar para a criação de usuários: `echo -e "user\nmsfadmin\nadmin\nroot" > users.txt`   
+
+![Criação de usuários](images/13-criacao-wordlist-usuarios.png)                     
 
 
+E para a criação de senha digitamos: `echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txt`  
 
+![Criação de senhas](images/14-criacao-wordlist-senhas.png)
 
 ### 5.5 Execução do Medusa
 ### 5.6 Validação manual do acesso
+
+                                                                                           
+
+
+![Criação de senhas](images/14-criacao-wordlist-senhas.png)
+
 
 
